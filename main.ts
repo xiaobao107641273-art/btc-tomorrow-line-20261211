@@ -1,4 +1,4 @@
-// BTC one-line call: level first, then trigger, path and invalidation.
+// BTC one-line call, structured as level, trigger, path, invalidation.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const parts = [
@@ -10,4 +10,4 @@ const parts = [
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", parts.join(" "), "utf8");
-console.log(parts.join(" ").length);
+console.log("chars:", parts.join(" ").length);
