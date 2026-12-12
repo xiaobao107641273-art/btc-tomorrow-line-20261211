@@ -1,7 +1,13 @@
-// BTC Tomorrow entry: date, level, trigger, path, falsifier in one line.
-// Deterministic, no network; writes exactly that line to /output/entry.txt.
+// BTC one-line call: level first, then trigger, path and invalidation.
 import { mkdirSync, writeFileSync } from "node:fs";
-const call =
-  "Dec 13 close: $47,150. Trigger: rejection at $47,800; path: fade to $46,800, dip-buyers defend the weekly open; invalid above $48,400 on rising volume.";
+
+const parts = [
+  "Dec 13 close: $47,150.",
+  "Trigger: rejection at $47,800;",
+  "path: fade to $46,800, dip-buyers defend the weekly open;",
+  "invalid above $48,400 on rising volume.",
+];
+
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", call, "utf8");
+writeFileSync("/output/entry.txt", parts.join(" "), "utf8");
+console.log(parts.join(" ").length);
